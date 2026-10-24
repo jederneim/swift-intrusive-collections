@@ -12,6 +12,10 @@ let package = Package(
             name: "ContainerOf",
             targets: ["ContainerOf"],
         ),
+        .library(
+            name: "UnsafeList",
+            targets: ["UnsafeList"],
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-syntax.git", from: "603.0.0-latest"),
@@ -37,6 +41,17 @@ let package = Package(
                 "ContainerOfMacros",
                 .product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax"),
             ]
+        ),
+
+        .target(
+            name: "UnsafeList",
+        ),
+        .testTarget(
+            name: "UnsafeListTests",
+            dependencies: [
+                "UnsafeList",
+                "ContainerOf",
+            ],
         ),
     ],
     swiftLanguageModes: [.v6]
